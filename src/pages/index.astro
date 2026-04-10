@@ -20,7 +20,7 @@ const chapters = (await getCollection('chapters'))
       {chapters.map((chapter) => (
         <li>
           <a
-            href={`/chapters/${chapter.id}/`}
+            href={`./chapters/${chapter.id}/`}
             class="flex items-center gap-4 p-4 bg-white rounded-lg border border-stone-200 hover:bg-stone-100 transition-colors"
           >
             <span class="text-stone-400 text-sm w-8 shrink-0">

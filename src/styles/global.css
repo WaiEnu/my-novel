@@ -1,21 +1,2 @@
 @import "tailwindcss";
 @source "../**/**.astro";
-
-/* タップ遅延の除去 */
-* {
-  touch-action: manipulation;
-}
-/* スクロール慣性（iOSで自然なスクロール感） */
-body {
-  -webkit-overflow-scrolling: touch;
-}
-/* テキスト選択時のハイライト色 */
-::selection {
-  background: #d6d3d1;
-}
-/* 小説本文：モバイル読みやすさ優先 */
-.prose {
-  font-size: 1.05rem;
-  line-height: 1.9;
-  letter-spacing: 0.02em;
-}
