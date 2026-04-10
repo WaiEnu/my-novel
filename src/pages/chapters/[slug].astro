@@ -1,0 +1,21 @@
+---
+// src/pages/chapters/[slug].astro
+import { getCollection, getEntry, render } from 'astro:content';
+import ChapterLayout from '../../layouts/ChapterLayout.astro';
+
+// ビルド時に全章のパスを生成する（静的生成に必須）
+export async function getStaticPaths() {
+  const chapters = await getCollection('chapters');
+  return chapters.map((chapter) => ({
+    params: { slug: chapter.id },
+    props: { chapter },
+  }));
+}
+
+const { chapter } = Astro.props;
+
+const { Content } = await render(chapter);
+---
+<ChapterLayout title={chapter.data.title} cover={chapter.data.cover}>
+ <Content />
+</ChapterLayout>

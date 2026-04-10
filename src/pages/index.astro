@@ -1,0 +1,36 @@
+---
+import '../styles/global.css'
+import { getCollection } from 'astro:content';
+// 全章を取得してorderで昇順ソート
+const chapters = (await getCollection('chapters'))
+.sort((a, b) => a.data.order - b.data.order);
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>私の小説</title>
+</head>
+<body class="bg-stone-50 text-stone-900">
+  <main class="max-w-prose mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-2">私の小説</h1>
+    <p class="text-stone-500 mb-10">全{chapters.length}話</p>
+    <ol class="space-y-3">
+      {chapters.map((chapter) => (
+        <li>
+          <a
+            href={`/chapters/${chapter.id}/`}
+            class="flex items-center gap-4 p-4 bg-white rounded-lg border border-stone-200 hover:bg-stone-100 transition-colors"
+          >
+            <span class="text-stone-400 text-sm w-8 shrink-0">
+              {String(chapter.data.order).padStart(2, '0')}
+            </span>
+            <span class="font-medium">{chapter.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </main>
+</body>
+</html>

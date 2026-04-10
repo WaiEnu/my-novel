@@ -1,0 +1,62 @@
+---
+// src/layouts/ChapterLayout.astro
+// frontmatterブロック：TypeScriptでpropsの型を定義する
+interface Props {
+  title: string;
+  cover?: string;
+}
+const { title, cover } = Astro.props;
+---
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- WebViewでのピンチズーム制御に重要 -->
+<title>{title}</title>
+</head>
+<body class="bg-stone-50 text-stone-900 w-full max-w-full overflow-hidden">
+<header class="sticky top-0 bg-white border-b border-stone-200 px-4 py-3">
+<a href="/" class="text-sm text-stone-500 hover:text-stone-900">← 目次へ</a>
+</header>
+<main class="mx-auto px-4 py-8 w-full max-w-full overflow-hidden">
+{cover && (
+  <div class="mb-8 w-full flex justify-center" id="cover-wrapper">
+    <div id="cover-loading" class="w-full flex justify-center items-center h-48 text-stone-400">
+      読み込み中...
+    </div>
+    <img
+      src={cover}
+      alt={title}
+      id="cover-img"
+      style="display: none;"
+    />
+  </div>
+)}
+<h1 class="text-2xl font-bold mb-8">{title}</h1>
+  <article class="prose prose-stone prose-lg leading-relaxed">
+    <slot />
+  </article>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const img = document.getElementById('cover-img') as HTMLImageElement;
+  const loading = document.getElementById('cover-loading');
+  if (img) {
+    const apply = () => {
+      if (img.naturalWidth >= img.naturalHeight) {
+        // 横長：横幅を画面いっぱい
+        img.style.width = '100%';
+        img.style.height = 'auto';
+      } else {
+        // 縦長：縦幅を480pxに固定
+        img.style.height = '480px';
+        img.style.width = 'auto';
+      }
+      img.style.display = 'block';
+      img.style.margin='0 auto';
+      loading?.remove();
+    };
+    img.complete ? apply() : img.addEventListener('load', apply);
+  }
+});
+</script>
+</body>
