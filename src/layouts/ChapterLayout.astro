@@ -8,30 +8,37 @@ interface Props {
 const { title, cover } = Astro.props;
 ---
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- WebViewでのピンチズーム制御に重要 -->
-<title>{title}</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <style>
+    header {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    main {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  </style>
+  <title>{title}</title>
 </head>
 <body class="bg-stone-50 text-stone-900 w-full max-w-full overflow-hidden">
 <header class="sticky top-0 bg-white border-b border-stone-200 px-4 py-3">
-<a href="/" class="text-sm text-stone-500 hover:text-stone-900">← 目次へ</a>
+  <a href="/" class="text-sm text-stone-500 hover:text-stone-900">← 目次へ</a>
 </header>
 <main class="mx-auto px-4 py-8 w-full max-w-full overflow-hidden">
-{cover && (
-  <div class="mb-8 w-full flex justify-center" id="cover-wrapper">
-    <div id="cover-loading" class="w-full flex justify-center items-center h-48 text-stone-400">
-      読み込み中...
+  {cover && (
+    <div class="mb-8 w-full flex justify-center" id="cover-wrapper">
+      <div id="cover-loading" class="w-full flex justify-center items-center h-48 text-stone-400">
+        読み込み中...
+      </div>
+      <img
+        src={cover}
+        alt={title}
+        id="cover-img"
+        style="display: none;"
+      />
     </div>
-    <img
-      src={cover}
-      alt={title}
-      id="cover-img"
-      style="display: none;"
-    />
-  </div>
-)}
-<h1 class="text-2xl font-bold mb-8">{title}</h1>
+  )}
+  <h1 class="text-2xl font-bold mb-8">{title}</h1>
   <article class="prose prose-stone prose-lg leading-relaxed">
     <slot />
   </article>
